@@ -24,9 +24,8 @@ jobs:
           ZIP=$(ls *.zip | head -n 1)
           echo "Using $ZIP"
           unzip -q "$ZIP" -d src_unzipped
-          cd src_unzipped
-          DIR=$(find . -name build.gradle -maxdepth 2 -printf '%h\n' | head -n 1)
-          echo "PROJECT_DIR=$PWD/$DIR" >> "$GITHUB_ENV"
+          GRADLE_FILE=$(find src_unzipped -maxdepth 2 -name build.gradle | head -n 1)
+          echo "PROJECT_DIR=$GITHUB_WORKSPACE/$(dirname "$GRADLE_FILE")" >> "$GITHUB_ENV"
 
       - name: Build
         run: gradle build
